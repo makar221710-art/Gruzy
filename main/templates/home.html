@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Главная | СпецТехника{% endblock %}
+
+{% block content %}
+<section class="hero-box mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold mb-3">Аренда спецтехники на ваш адрес</h1>
+            <p class="lead mb-4">
+                Выберите нужную машину, укажите адрес объекта, дату и время —
+                и оформите заказ прямо на сайте.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+                <span class="badge bg-light text-dark fs-6 px-3 py-2">
+                    Свободно: {{ available_machines|length }}
+                </span>
+                <span class="badge bg-warning text-dark fs-6 px-3 py-2">
+                    Занято: {{ busy_machines|length }}
+                </span>
+                <span class="badge bg-info text-dark fs-6 px-3 py-2">
+                    Всего техники: {{ machines|length }}
+                </span>
+            </div>
+        </div>
+        <div class="col-lg-4 text-center">
+            <div class="bg-white text-dark rounded-4 p-4 shadow">
+                <h3 class="fw-bold">Как это работает?</h3>
+                <ol class="text-start mt-3 mb-0">
+                    <li>Выберите технику</li>
+                    <li>Проверьте, свободна ли она</li>
+                    <li>Укажите адрес и время</li>
+                    <li>Подтвердите заказ</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Каталог спецтехники</h2>
+        <span class="text-muted">Заказ недоступен для занятых машин</span>
+    </div>
+
+    <div class="row g-4">
+        {% for machine in machines %}
+            <div class="col-md-6 col-xl-4 d-flex">
+                <div class="card machine-card p-4 w-100 d-flex flex-column h-100">
+                    <div class="machine-icon mb-3">{{ machine.icon }}</div>
+
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-3" style="min-height: 90px;">
+                        <div>
+                            <h4 class="fw-bold mb-1">{{ machine.name }}</h4>
+                            <p class="text-primary fw-semibold mb-0">{{ machine.category }}</p>
+                        </div>
+
+                        {% if machine.busy %}
+                            <span class="badge bg-danger status-badge flex-shrink-0">Занята</span>
+                        {% else %}
+                            <span class="badge bg-success status-badge flex-shrink-0">Свободна</span>
+                        {% endif %}
+                    </div>
+
+                    <p class="text-muted mb-3" style="min-height: 72px;">
+                        {{ machine.description }}
+                    </p>
+
+                    <div class="border-top pt-3 mb-4" style="min-height: 78px;">
+                        <div class="mb-2">{{ machine.capacity }}</div>
+                        <div>от {{ machine.price }} ₽/час</div>
+                    </div>
+
+                    <div class="mt-auto">
+                        {% if machine.busy %}
+                            <button class="btn btn-secondary w-100 rounded-pill" disabled>
+                                Недоступна для заказа
+                            </button>
+                        {% else %}
+                            <a href="{% url 'order_machine' machine.id %}" class="btn btn-primary w-100 rounded-pill">
+                                Заказать на адрес
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card border-0 rounded-4 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold mb-3">Свободная техника</h3>
+
+                    {% if available_machines %}
+                        <div class="list-group">
+                            {% for machine in available_machines %}
+                                <div class="list-group-item rounded-3 mb-2 border">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <strong>{{ machine.name }}</strong>
+                                            <div class="text-muted small">{{ machine.category }}</div>
+                                        </div>
+                                        <span class="badge bg-success">Можно заказать</span>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning rounded-4 mb-0">
+                            Сейчас вся техника занята.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 rounded-4 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold mb-3">Занятая техника</h3>
+
+                    {% if busy_machines %}
+                        <div class="list-group">
+                            {% for machine in busy_machines %}
+                                <div class="list-group-item rounded-3 mb-2 border">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <strong>{{ machine.name }}</strong>
+                                            <div class="text-muted small">{{ machine.category }}</div>
+                                        </div>
+                                        <span class="badge bg-danger">Заказ закрыт</span>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-success rounded-4 mb-0">
+                            В данный момент занятых машин нет.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+cd machine && python manage.py shell -c "
+from main.models import Machine, Order
+
+Order.objects.all().delete()
+Machine.objects.all().delete()
+
+Machine.objects.create(
+    name='Автокран КС-55713',
+    category='Машина-кран',
+    description='Подъём и перемещение тяжёлых грузов на стройплощадке.',
+    capacity='Грузоподъёмность: 25 т',
+    price=3500,
+    icon='🏗️',
+    busy=False,
+)
+Machine.objects.create(
+    name='КамАЗ 65117',
+    category='Грузовик',
+    description='Перевозка стройматериалов, оборудования и крупногабаритных грузов.',
+    capacity='Грузоподъёмность: 14 т',
+    price=2200,
+    icon='🚚',
+    busy=True,
+)
+Machine.objects.create(
+    name='Экскаватор-погрузчик JCB 3CX',
+    category='Экскаватор-погрузчик',
+    description='Земляные работы, погрузка и планировка участка.',
+    capacity='Глубина копания: до 4.2 м',
+    price=3200,
+    icon='🚜',
+    busy=False,
+)
+Machine.objects.create(
+    name='Манипулятор Hyundai HD78',
+    category='Манипулятор',
+    description='Погрузка, разгрузка и перевозка груза одной машиной.',
+    capacity='Стрела: до 7 т',
+    price=3000,
+    icon='🛻',
+    busy=True,
+)
+Machine.objects.create(
+    name='Автовышка Socage',
+    category='Автовышка',
+    description='Высотные работы, монтаж, обслуживание фасадов и освещения.',
+    capacity='Рабочая высота: до 22 м',
+    price=2800,
+    icon='🚒',
+    busy=False,
+)
+
+print(Machine.objects.count(), Order.objects.count())
+"
